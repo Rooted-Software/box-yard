@@ -78,7 +78,7 @@ Box Yard runs every command with `docker exec -i <container> bash -c 'eval "$(ca
 
 ## The image
 
-Box Yard's image (`docker/`) is Debian (`node:24-bookworm`) with Node 24, git, git-lfs, gh, Claude Code, Codex, build tools (build-essential, Python 3), ripgrep, jq and Chromium (`CHROME_PATH`, `PUPPETEER_EXECUTABLE_PATH`). It's multi-arch: arm64 Macs and amd64.
+Box Yard's image (`docker/`) is Debian (`node:26-bookworm`) with Node 26, git, git-lfs, gh, Claude Code, Codex, build tools (build-essential, Python 3), ripgrep, jq and Chromium (`CHROME_PATH`, `PUPPETEER_EXECUTABLE_PATH`). It's multi-arch: arm64 Macs and amd64.
 
 - It's tagged `boxyard-agent:bx-<hash of docker/>`, so editing `docker/` builds a new image and containers move to it on their next start.
 - It's built on this computer only, never pushed.

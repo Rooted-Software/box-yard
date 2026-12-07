@@ -18,7 +18,9 @@ cd "$(dirname "$0")/.."
 [ -f .env ] || { echo "Create .env first (cp .env.example .env)." >&2; exit 1; }
 # The container listens on 0.0.0.0, and with no password Box Yard refuses to start there (server/bind.ts), as it
 # does with a weak one (server/password.ts). Check here, not in a container that restarts forever.
-command -v node >/dev/null || { echo "Install Node.js 20+ first (it checks your password): https://nodejs.org" >&2; exit 1; }
+command -v node >/dev/null || { echo "Install Node.js 26.x first (it checks your password): https://nodejs.org" >&2; exit 1; }
+major="$(node -p 'process.versions.node.split(".")[0]')"
+[ "$major" = 26 ] || { echo "Node.js 26.x is required (you have $(node -v))." >&2; exit 1; }
 set +e
 # The container runs as root, so that username is refused too.
 npx tsx scripts/password.ts check --user root

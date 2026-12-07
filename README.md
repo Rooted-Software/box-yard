@@ -17,7 +17,7 @@ Each agent works in its own folder on this computer by default — or inside its
 [Upstash Box](https://upstash.com/docs/box), which keeps working when you close your laptop.
 
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%E2%89%A522.12-339933?style=flat-square)](#quick-start)
+[![Node](https://img.shields.io/badge/node-26.x-339933?style=flat-square)](#quick-start)
 [![Built with TypeScript](https://img.shields.io/badge/built%20with-TypeScript-3178c6?style=flat-square)](https://www.typescriptlang.org)
 [![Runs on Upstash Box](https://img.shields.io/badge/runs%20on-Upstash%20Box-00e9a3?style=flat-square)](https://upstash.com/docs/box)
 
@@ -55,7 +55,7 @@ You tell the **Coordinator** what you want. It sets up **projects** (with or wit
 
 ## Quick start
 
-You need Node.js 22.12+ and git. Then, on your computer or a server:
+You need Node.js 26.x and git. Then, on your computer or a server:
 
 ```bash
 npx github:AgentSystemLabs/box-yard        # install from main and start on http://localhost:3000
@@ -117,7 +117,7 @@ Or pick a passphrase of four or more random words. Restart Box Yard after changi
 
 **Logging in.** Only wrong passwords count against you. After 3 wrong tries from one device, each next try waits a little longer (1 s, 2 s, 4 s … 30 s), and 10 wrong tries in 15 minutes lock that device out for 15 minutes ("Too many attempts, try again in N minutes"); other devices keep working. Failed logins are logged with their address. A login keeps you signed in for 90 days with a random, httpOnly session cookie (Secure over https).
 
-Use Node 22.12+ (the server image uses Node 22) and git: the [Vite build](https://vite.dev/guide/) needs it, and `package.json`, `./yard` and the npx launcher all check for it. `./yard local` installs the Claude Code CLI if it's missing. If `claude` is missing or signed out anyway, Box Yard still starts: the startup log and the setup card say what to install or run (`claude`, then log in), and tasks on this computer wait for it instead of failing halfway.
+Use Node 26.x (the server image uses Node 26) and git: `package.json`, `.nvmrc`, `./yard` and the npx launcher all check for it. `./yard local` installs the Claude Code CLI if it's missing. If `claude` is missing or signed out anyway, Box Yard still starts: the startup log and the setup card say what to install or run (`claude`, then log in), and tasks on this computer wait for it instead of failing halfway.
 
 **Where agents run.** A fresh install runs agents on this computer: the first-run setup card (and Settings › Box providers) shows **This computer** already picked, so there's no Upstash key to set up. Projects run on the local runner (below), with this computer's own `claude` login (or a token) and its `gh auth` login standing in for `GITHUB_TOKEN` (a token saved or in the env wins). The card lists what local agents use and whether it's there: Node, `claude` and its login, `gh` and its login, and Chrome (optional, for browser checks). New projects follow the choice. Pick **Upstash boxes** or **Docker containers** there instead any time (projects that exist stay where they run), add an Upstash key in Settings › Box providers › Upstash boxes to make **Upstash box** available per project, and a project's own Settings › Runs on picks boxes, Docker, a GPU pod or SSH machines for it alone. `BOXYARD_DEFAULT_RUNNER` (`local`, `box` or `docker`) changes what a fresh install starts with; the Docker image (`deploy-vps`) and `deploy-box` set `box`, since "this computer" is the server there. Installs from before this default keep what they had: with an Upstash key, boxes; without one, the setup card asks.
 
