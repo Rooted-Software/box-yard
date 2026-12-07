@@ -4,7 +4,7 @@
 # custom image starts ready); without a custom image Box Yard runs it on each new pod over SSH (about a minute).
 # Public: it must never contain or fetch a key or token.
 set -euo pipefail
-VERSION=1
+VERSION=2
 if [ "$(cat /opt/boxyard/ready 2>/dev/null)" = "$VERSION" ]; then exit 0; fi
 export DEBIAN_FRONTEND=noninteractive
 
@@ -19,9 +19,9 @@ apt-get install -y -qq --no-install-recommends \
   libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libxshmfence1 fonts-liberation fonts-noto-color-emoji >/dev/null
 apt-get install -y -qq libasound2t64 >/dev/null 2>&1 || apt-get install -y -qq libasound2 >/dev/null
 
-# Node 24: Box Yard's runner and most repos.
-if ! node --version 2>/dev/null | grep -q '^v24\.'; then
-  curl -fsSL https://deb.nodesource.com/setup_24.x | bash - >/dev/null
+# Node 26: Box Yard's runner and most repos.
+if ! node --version 2>/dev/null | grep -q '^v26\.'; then
+  curl -fsSL https://deb.nodesource.com/setup_26.x | bash - >/dev/null
   apt-get install -y -qq nodejs >/dev/null
 fi
 

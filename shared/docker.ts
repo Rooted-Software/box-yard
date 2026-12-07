@@ -97,7 +97,7 @@ export const NO_PROJECT_DOCKER: ProjectDocker = { image: null, dockerfile: null 
 /** A starting point for a project's own Dockerfile: Box Yard's image plus what the project needs. */
 export const DOCKERFILE_TEMPLATE = `ARG BOXYARD_BASE
 FROM \${BOXYARD_BASE}
-# Box Yard's image: Node 24, git, gh, Claude Code, build tools and Chromium, as the user "agent" (passwordless sudo).
+# Box Yard's image: Node 26, git, gh, Claude Code, build tools and Chromium, as the user "agent" (passwordless sudo).
 # Add what this project needs. Never put a key or token here: the image is built on this computer and kept there.
 USER root
 # RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client && rm -rf /var/lib/apt/lists/*
