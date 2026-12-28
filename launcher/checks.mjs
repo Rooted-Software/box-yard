@@ -10,12 +10,24 @@ import net from "node:net"
 import path from "node:path"
 import { NPX_COMMAND } from "./paths.mjs"
 
-/** The oldest Node.js Box Yard installs on: Vite's build needs ^20.19 || >=22.12, and Node 20 left support in April 2026. */
-export const MIN_NODE = "22.12.0"
+/** Node.js 26.x, matching `engines.node` in package.json. The launcher accepts only this major. */
+export const NODE_MAJOR = 26
+/** Default floor for `nodeTooOld`. Callers can pass another floor; the launcher gate is `nodeOutOfRange`. */
+export const MIN_NODE = "26.0.0"
 /** Free space an install needs: a clone, its dependencies while it builds, and the build. */
 export const INSTALL_FREE_BYTES = 1024 ** 3
 /** Below this the server itself is short of room for workspaces and the database. */
 export const LOW_FREE_BYTES = 2 * 1024 ** 3
+
+/** Major version of Node `version` ("26.1.0" or "v26.1.0"). */
+export function nodeMajor(version) {
+  return Number.parseInt(String(version).replace(/^v/, ""), 10) || 0
+}
+
+/** Whether Node `version` is outside Node.js 26.x. */
+export function nodeOutOfRange(version) {
+  return nodeMajor(version) !== NODE_MAJOR
+}
 
 /** Whether Node `version` ("22.11.0" or "v22.11.0") is older than `min`. */
 export function nodeTooOld(version, min = MIN_NODE) {
@@ -51,8 +63,8 @@ export function installHint(tool, family) {
   switch (tool) {
     case "node":
       return family === "mac"
-        ? "brew install node@22, or the LTS installer from https://nodejs.org (with nvm: nvm install 22)"
-        : "the LTS from https://nodejs.org/en/download, or with nvm: nvm install 22 && nvm use 22"
+        ? "brew install node@26, or the installer from https://nodejs.org (with nvm: nvm install 26)"
+        : "Node.js 26.x from https://nodejs.org/en/download, or with nvm: nvm install 26 && nvm use 26"
     case "git":
       if (family === "mac") return "xcode-select --install (or brew install git)"
       return PACKAGE_INSTALL[family]?.("git") ?? "your package manager's git package (https://git-scm.com/downloads)"
@@ -95,12 +107,12 @@ export async function checkComputer(want, probe = realProbe()) {
     stop.push({
       id: "windows",
       message: "Box Yard runs on macOS and Linux. On Windows, run it inside WSL 2 (Ubuntu).",
-      fix: `wsl --install, then in the Ubuntu terminal install Node.js 22 and git and run ${NPX_COMMAND}`,
+      fix: `wsl --install, then in the Ubuntu terminal install Node.js 26 and git and run ${NPX_COMMAND}`,
     })
     return { stop, warn }
   }
-  if (nodeTooOld(probe.nodeVersion)) {
-    stop.push({ id: "node", message: `Box Yard needs Node.js ${MIN_NODE} or newer; this is ${probe.nodeVersion}.`, fix: `Install it: ${installHint("node", family)}` })
+  if (nodeOutOfRange(probe.nodeVersion)) {
+    stop.push({ id: "node", message: `Box Yard needs Node.js ${NODE_MAJOR}.x; this is ${probe.nodeVersion}.`, fix: `Install it: ${installHint("node", family)}` })
   }
   if (probe.uid === 0 && !want.allowRoot) {
     stop.push({

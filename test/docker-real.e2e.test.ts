@@ -76,7 +76,7 @@ describe.skipIf(!enabled)("Docker runner on real Docker (BOXYARD_DOCKER_E2E=1)",
       const started = Date.now()
       await y.docker.provider.wake(box)
       console.log(`container up in ${Math.round((Date.now() - started) / 1000)}s from ${await y.docker.images.ensure(p.id)}`)
-      expect(await sh("node --version && git --version && gh --version | head -1 && claude --version && chromium --version")).toMatch(/v24[\s\S]*git version[\s\S]*gh version[\s\S]*Claude Code[\s\S]*Chromium/)
+      expect(await sh("node --version && git --version && gh --version | head -1 && claude --version && chromium --version")).toMatch(/v26[\s\S]*git version[\s\S]*gh version[\s\S]*Claude Code[\s\S]*Chromium/)
       await y.docker.provider.writeFile(box, FAKE_IN_CONTAINER, fs.readFileSync(path.resolve("scripts/fake-claude.mjs")))
 
       // A task: its turn runs in the container, serves on $PORT and reports it, and ends.

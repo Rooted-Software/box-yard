@@ -6,7 +6,7 @@ One command installs Box Yard from the `main` branch on GitHub and starts it, on
 npx github:AgentSystemLabs/box-yard
 ```
 
-Nothing is published to npm: npx downloads the launcher straight from the repo. You need **Node.js 22.12 or newer** and **git**. npx asks before it downloads the launcher; answer `y` (or run `npx -y github:AgentSystemLabs/box-yard`).
+Nothing is published to npm: npx downloads the launcher straight from the repo. You need **Node.js 26.x** and **git**. npx asks before it downloads the launcher; answer `y` (or run `npx -y github:AgentSystemLabs/box-yard`).
 
 - [What the first run does](#what-the-first-run-does)
 - [Commands and options](#commands-and-options)
@@ -63,7 +63,7 @@ Checked before anything is installed or started. A **stop** ends the launch with
 | Check | Level | Why |
 | --- | --- | --- |
 | Windows | stop | Box Yard runs on macOS and Linux. On Windows, run it in WSL 2 (`wsl --install`, then the command in the Ubuntu terminal). |
-| Node.js 22.12+ | stop | The web build needs it. An older Node gets the nodejs.org / nvm command before anything else loads. |
+| Node.js 26.x | stop | Box Yard runs on Node.js 26. Another major gets the nodejs.org / nvm command before anything else loads. |
 | Running as root | stop | Agents run Claude Code with full permissions, and Claude Code refuses that as root, so every local task would fail. Make a user (`adduser boxyard`) and run it as that user. `--allow-root` skips this when agents only run in Upstash boxes or Docker. |
 | git | stop | It installs and updates Box Yard, and every task works in a git checkout. The fix names your package manager (apt, dnf, pacman, apk, or Xcode's tools on a Mac). |
 | npm | stop (installs only) | It installs Box Yard's dependencies. |
@@ -109,9 +109,9 @@ Settings › About › Updates shows the running commit, when it last looked, an
 On a fresh Ubuntu or Debian server, as a normal user (not root):
 
 ```bash
-# once, as root: a user for Box Yard, Node 22 and git
+# once, as root: a user for Box Yard, Node 26 and git
 adduser boxyard
-curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && apt-get install -y nodejs git
+curl -fsSL https://deb.nodesource.com/setup_26.x | bash - && apt-get install -y nodejs git
 loginctl enable-linger boxyard   # keep its service running when nobody is logged in
 
 # as that user (ssh boxyard@<server>)
@@ -154,7 +154,7 @@ npx github:AgentSystemLabs/box-yard service install --public --host 127.0.0.1
 | --- | --- |
 | `npm error code ENOGIT` (No git binary found) | npx itself needs git to fetch from GitHub, before the launcher can say so. Install git (`sudo apt-get install -y git`, or `xcode-select --install` on a Mac) and run the command again. |
 | An install step failed | The launcher prints the step, the end of its output and a fix; the whole log is in `~/.boxyard/app/update.log`. Nothing half-installed is kept, so run the command again. |
-| `better-sqlite3 didn't load` | Use Node 22 or 24 LTS, or install the build tools it names (`python3 make g++` on Debian/Ubuntu, `xcode-select --install` on a Mac). |
+| `better-sqlite3 didn't load` | Use Node.js 26.x, or install the build tools it names (`python3 make g++` on Debian/Ubuntu, `xcode-select --install` on a Mac). |
 | Port 3000 is busy | Without `--port`, it moves to 3001 and up. With `--port` (or `PORT`), it says which process holds it. |
 | "Already running" | Another Box Yard has the same data folder. It prints that one's URL. |
 | Settings not picked up | Settings are read at start: restart Box Yard (`systemctl --user restart box-yard` for the service). |

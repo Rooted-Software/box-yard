@@ -10,7 +10,7 @@ export const dockerImageRef = z
   .string()
   .trim()
   .max(300)
-  .regex(/^[a-z0-9][a-z0-9._\-/:@]*$/i, "That isn't an image reference (like node:24-bookworm or ghcr.io/you/agent:1)")
+  .regex(/^[a-z0-9][a-z0-9._\-/:@]*$/i, "That isn't an image reference (like node:26-bookworm or ghcr.io/you/agent:1)")
 
 export const dockerSettingsPatch = z
   .object({

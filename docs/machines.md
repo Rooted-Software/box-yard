@@ -20,7 +20,7 @@ These steps are for Ubuntu or Debian; [macOS](#macos-machines) differs only a li
    ```sh
    # nvm (no sudo); Box Yard finds nvm's node through the login shell
    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash && . ~/.nvm/nvm.sh && nvm install --lts
-   # or NodeSource, system-wide: curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt install -y nodejs
+   # or NodeSource, system-wide: curl -fsSL https://deb.nodesource.com/setup_26.x | sudo -E bash - && sudo apt install -y nodejs
    ```
 3. **Claude Code, Codex, Cursor or OpenCode.** A machine runs the tasks whose agent it has; Box Yard never installs one there.
    ```sh

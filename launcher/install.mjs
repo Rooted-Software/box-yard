@@ -129,7 +129,7 @@ export async function installLatest({ layout, repo, branch = BRANCH, onStep = ()
     await step("finish", "npm", ["prune", "--omit=dev", "--no-audit", "--no-fund"])
     // The database driver is native: prove it loads here, not when the server first opens the database.
     await step("finish", process.execPath, ["-e", "require('better-sqlite3')(':memory:').prepare('select 1').get()"], {
-      hint: `The SQLite driver (better-sqlite3) didn't load on this computer${buildToolsHint ? `. Install the build tools (${buildToolsHint}) and try again` : ""}, or use Node.js 22 or 24 LTS.`,
+      hint: `The SQLite driver (better-sqlite3) didn't load on this computer${buildToolsHint ? `. Install the build tools (${buildToolsHint}) and try again` : ""}, or use Node.js 26.x.`,
     })
     fs.writeFileSync(path.join(staging, READY_MARKER), JSON.stringify({ sha, installedAt: new Date().toISOString(), node: process.version }) + "\n")
     // Another launcher finished the same commit meanwhile (and may run it): keep theirs. Otherwise clear a leftover.

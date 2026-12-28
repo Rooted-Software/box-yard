@@ -18,7 +18,7 @@ function computer(over: Record<string, unknown> = {}) {
   const tools = new Set(["git", "npm", "claude", "gh"])
   return {
     platform: "linux",
-    nodeVersion: "22.12.0",
+    nodeVersion: "26.14.0",
     uid: 1000,
     osRelease: () => 'NAME="Ubuntu"\nID=ubuntu\nID_LIKE=debian\n',
     which: (cmd: string) => (tools.has(cmd) ? `/usr/bin/${cmd}` : null),
@@ -34,9 +34,10 @@ const ids = (list: { id: string }[]) => list.map((p) => p.id)
 
 describe("nodeTooOld", () => {
   it("compares major, minor and patch, with or without the v", () => {
-    expect(nodeTooOld("22.12.0")).toBe(false)
-    expect(nodeTooOld("v22.12.1")).toBe(false)
-    expect(nodeTooOld("24.0.0")).toBe(false)
+    expect(nodeTooOld("26.0.0")).toBe(false)
+    expect(nodeTooOld("v26.14.0")).toBe(false)
+    expect(nodeTooOld("24.0.0")).toBe(true)
+    expect(nodeTooOld("22.12.0")).toBe(true)
     expect(nodeTooOld("22.11.9")).toBe(true)
     expect(nodeTooOld("v20.19.0")).toBe(true)
     expect(nodeTooOld("18.20.4")).toBe(true)
@@ -66,7 +67,7 @@ describe("osFamily and installHint", () => {
     expect(installHint("git", "mac")).toMatch(/xcode-select --install/)
     expect(installHint("git", "linux")).toMatch(/git-scm\.com/)
     expect(installHint("build-tools", "debian")).toBe("sudo apt-get install -y python3 make g++")
-    expect(installHint("node", "mac")).toMatch(/nvm install 22/)
+    expect(installHint("node", "mac")).toMatch(/nvm install 26/)
     expect(installHint("claude", "debian")).toMatch(/npm install -g @anthropic-ai\/claude-code/)
     expect(installHint("gh", "mac")).toMatch(/brew install gh/)
   })
@@ -86,8 +87,14 @@ describe("checkComputer", () => {
   it("stops on an old Node with this OS's install command", async () => {
     const r = await checkComputer(want, computer({ nodeVersion: "20.11.1" }))
     expect(ids(r.stop)).toEqual(["node"])
-    expect(r.stop[0]!.message).toMatch(/22\.12\.0 or newer; this is 20\.11\.1/)
+    expect(r.stop[0]!.message).toMatch(/Node\.js 26\.x; this is 20\.11\.1/)
     expect(r.stop[0]!.fix).toMatch(/nodejs\.org/)
+  })
+
+  it("stops on a newer Node major than 26.x", async () => {
+    const r = await checkComputer(want, computer({ nodeVersion: "27.0.0" }))
+    expect(ids(r.stop)).toEqual(["node"])
+    expect(r.stop[0]!.message).toMatch(/Node\.js 26\.x; this is 27\.0\.0/)
   })
 
   it("stops as root unless --allow-root, since Claude Code refuses full permissions as root", async () => {

@@ -2,12 +2,12 @@
 // `npx github:AgentSystemLabs/box-yard`: install Box Yard on first run, then start it (launcher/main.mjs, docs/npx.md).
 // This file only checks Node's version, in syntax any Node still parses, so an old Node gets a clear message rather
 // than a syntax error from the launcher.
-var parts = process.versions.node.split(".").map(Number)
-if (parts[0] < 22 || (parts[0] === 22 && parts[1] < 12)) {
+var major = Number(process.versions.node.split(".")[0])
+if (major !== 26) {
   console.error(
-    "\n✗ Box Yard needs Node.js 22.12 or newer; this is " +
+    "\n✗ Box Yard needs Node.js 26.x; this is " +
       process.version +
-      ".\n  → Install the LTS from https://nodejs.org (with nvm: nvm install 22 && nvm use 22), then run the command again.\n",
+      ".\n  → Install it from https://nodejs.org (with nvm: nvm install 26 && nvm use 26), then run the command again.\n",
   )
   process.exit(1)
 }

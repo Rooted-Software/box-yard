@@ -3,7 +3,7 @@
 # it) and tags it with a hash of this folder, so any change here builds a new one. Multi-arch: arm64 Macs and amd64.
 # It holds only public tools: never add a key, token, or an ARG/ENV that carries one. Credentials reach a container
 # per turn, in memory only (a tmpfs), and never through the image, `docker run -e` or a command line.
-FROM node:24-bookworm
+FROM node:26-bookworm
 
 ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 IS_SANDBOX=1 DISABLE_AUTOUPDATER=1 \
     CHROME_PATH=/usr/bin/chromium PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium

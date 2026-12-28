@@ -1,5 +1,5 @@
 # Box Yard: API + web app + the Coordinator's agent CLIs (Claude Code, and Codex: docs/codex.md), in one image.
-FROM node:22-bookworm-slim AS build
+FROM node:26-bookworm-slim AS build
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
@@ -7,7 +7,7 @@ RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build && npm prune --omit=dev
 
-FROM node:22-bookworm-slim
+FROM node:26-bookworm-slim
 WORKDIR /app
 # Claude Code's floor is MIN_CLAUDE_CLI (shared/claudeCli.ts), the oldest that knows every model Box Yard offers:
 # raising it rebuilds this layer, which would otherwise keep the version it was first built with.
